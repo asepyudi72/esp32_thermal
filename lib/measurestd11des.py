@@ -1,13 +1,13 @@
 """"
-Thermaltest first written at 8 July 2024, last updated 10 Dec 2025
+Thermaltest first written at 8 July 2024, last updated 21 Oct 2026
 compiled with headache by Asep Yudi asepyudi2016@gmail.com
 
 HARDWARE;
-esp32wroom, sensor 6 ds18b20, nextion intellegent 4.3", pcb,
+esp32wroom, sensor 4 ds18b20, nextion intellegent 4.3", pcb,
 micro sd card & shield, battery and charger + step up, pin headers,
 JST 2.54 4/3/2pins & DC connectors, cables, soldering % tin
 SOFTWARE;
-Nextion IDE, Thonny IDE, Python - micropython, google email, github
+Nextion IDE, Thonny IDE, Python - micropython, google email
 LIBRARY;
 machine, os, nextion, ds18x20, onewire, sdcard, umail, ssl (renamed to ussl)
 network, time, ntptime
@@ -239,6 +239,7 @@ str28d5=NexText(nh,pgr,63, "Result.str28d5")
 str28d6=NexText(nh,pgr,73, "Result.str28d6")
 
 
+
 flas.setText("Device Ready...")
 time.sleep(1)
 
@@ -287,27 +288,40 @@ def printTime(inpTime):
     return str(tm[3])+":"+str(tm[4])+":"+str(tm[5])
 
 def getStat():
-    rStat1==""
+    ngelay=0.1
+    rStat1=runSt1.getValue()
+    time.sleep(ngelay)
+    rStat2=runSt2.getValue()
+    time.sleep(ngelay)
+    rStat3=runSt3.getValue()
+    time.sleep(ngelay)
+    rStat4=runSt4.getValue()
+    time.sleep(ngelay)
+    rStat5=runSt5.getValue()
+    time.sleep(ngelay)
+    rStat6=runSt6.getValue()
+    time.sleep(ngelay)
+    #rStat1=""
     while rStat1=="" or rStat1==None:
         rStat1=runSt1.getValue()
         time.sleep(0.1)
-    rStat2==""    
+    #rStat2=""    
     while rStat2=="" or rStat2==None:
         rStat2=runSt2.getValue()
         time.sleep(0.1)
-    rStat3==""
+    #rStat3="" 
     while rStat3=="" or rStat3==None:
         rStat3=runSt3.getValue()
         time.sleep(0.1)
-    rStat4==""     
+    #rStat4=""
     while rStat4=="" or rStat4==None:
         rStat4=runSt4.getValue()
         time.sleep(0.1)
-    rStat5==""    
+    #rStat5=""    
     while rStat5=="" or rStat5==None:
         rStat5=runSt5.getValue()
         time.sleep(0.1)    
-    Stat6==""    
+    #Stat6=""    
     while rStat6=="" or rStat6==None:
         rStat6=runSt6.getValue()
         time.sleep(0.1)    
@@ -1272,8 +1286,10 @@ def sensorReading():
                     ordTest.setText("Peak point sample "+str(y+1) )
                     setini[y]=int(0.3*iti[y])  #int(0.3*pti[t]) 0.62
                     setfin[y]=int(0.62*iti[y])
-                    calor[y]=int((ptm[y]-htm[y])*1000/(pti[y]-hti[y])) # calorific released equal to temp * time 
-                    heat_rt[y]=0.5*(ptm[y]-htm[y])*(pti[y]-hti[y])
+                    #calor[y]=int((ptm[y]-htm[y])*1000/(pti[y]-hti[y])) # calorific released equal to temp * time
+                    calor[y]=int((ptm[y]-htm[y])*1000/(pti[y]-hti[y]))
+                    heat_rt[y]=0.5*(ptm[y]-htm[y])*1000/(pti[y]
+                    #heat_rt[y]=0.5*(ptm[y]-htm[y])*(pti[y]-hti[y])
                     str1d[y]= int(heat_rt[y]/41+10*heat_rt[y]/(pti[y]-hti[y]))/2
                     str3d[y]= int(str1d[y]*2/1.4)    #str3d[t-2]=int(str1d[t-2]*2/1.4)
                     peak+=1
@@ -1389,31 +1405,44 @@ def sensorReading():
                 pkTime2.setText(pti[1])
                 pkTime3.setText(pti[2])
                 pkTime4.setText(pti[3])
-                
+                pkTime5.setText(pti[4])
+                pkTime6.setText(pti[5])
+
                 setIni1.setText(setini[0])
                 setIni2.setText(setini[1])
                 setIni3.setText(setini[2])
                 setIni4.setText(setini[3])
-                
+                setIni5.setText(setini[4])
+                setIni6.setText(setini[5])                                                         
+                                                         
                 setFin1.setText(setfin[0])
                 setFin2.setText(setfin[1])
                 setFin3.setText(setfin[2])
                 setFin4.setText(setfin[3])
-                
+                setFin5.setText(setfin[4])
+                setFin6.setText(setfin[5])
+                                                         
                 calor1.setText(calor[0])
                 calor2.setText(calor[1])
                 calor3.setText(calor[2])
                 calor4.setText(calor[3])
-                
+                calor5.setText(calor[4])
+                calor6.setText(calor[5])
+                                                         
                 str1d1.setText(str1d[0])
                 str1d2.setText(str1d[1])
                 str1d3.setText(str1d[2])
                 str1d4.setText(str1d[3])
-                
+                str1d5.setText(str1d[4])
+                str1d6.setText(str1d[5])
+                                                         
                 str3d1.setText(str3d[0])
                 str3d2.setText(str3d[1])
                 str3d3.setText(str3d[2])
                 str3d4.setText(str3d[3])
+                str3d5.setText(str3d[4])
+                str3d6.setText(str3d[5])
+                                                         
                 wr_peak=True
                 
             if cool==len(vi) and wr_cool==False:
@@ -1435,6 +1464,9 @@ def sensorReading():
                 str28d2.setText(str28d[1])
                 str28d3.setText(str28d[2])
                 str28d4.setText(str28d[3])
+                str28d5.setText(str28d[4])
+                str28d6.setText(str28d[5])
+                                                         
                 wr_cool=True
                 
             if cmplt==len(vi):

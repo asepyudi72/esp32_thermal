@@ -20,7 +20,7 @@ Cbox=NexCheckbox(nh, 0, 29, "flashscreen.c0")
 #get device mode
 dvState=NexText(nh, 0, 7,"flashscreen.divmode")
 #get menus` value 
-#menu=NexNumber(nh, 0, 38,"flashscreen.menu")
+menu=NexNumber(nh, 0, 37,"flashscreen.menu")
 #set esp32 time
 rt.datetime((thn.getValue(), bln.getValue(), tgl.getValue(), jam.getValue(), mnt.getValue(), det.getValue(), 36, 5))
 
@@ -37,21 +37,27 @@ Cbox.setValue(1)
 #menu.setValue(1)
 time.sleep(0.5)
 #option for measurement, basic, web
-if pres2.value()==1 and pressed.value()==0: 
+if pres2.value()==1 and pressed.value()==0:
+    
     print("pres2 ", pres2.value(),"Measurement")
+    menu.setValue(1)
     dvState.setText("Measurement Menu") 
     print("time", rt.datetime())
-    gc.collect() 
-    import measurestd11des 
+    gc.collect()
+    
+    #import measurestd11des 
+    #measurestd11des.main_menu()
+    import measurestd11des #measurement    
     measurestd11des.main_menu()
-     
+    
 elif pres2.value()==0 and pressed.value()==0:
     Cbox.setValue(0)
     print("pres2 ", pres2.value(),"pressed ", pressed.value(),"Basic")
+    menu.setValue(1)
     dvState.setText("Basic")
-    time.sleep(10)
+    time.sleep(5)
     gtx=dvState.getText()
-    st=30
+    st=3
     while gtx!="Basic GO":
         for xCnt in range(st,-1,-1):
             count.setText(xCnt)
@@ -70,13 +76,15 @@ elif pres2.value()==0 and pressed.value()==0:
             print("Counter -...- ",xCnt," alat ",sCnr)
             
             if gtx=="Basic GO" or xCnt==0:
+                
+                print("pres2 ", pres2.value(),"pressed ", pressed.value(),"Basic")
                 break
-        
     import measurebasic21Des #measurement    
     measurebasic21Des.sensorBasic()
     
 elif pressed.value()==1 and (pres2.value()==1 or pres2.value()==0):
     print("pressed ", pressed.value(),"Active Web")
+    menu.setValue(1)
     dvState.setText("Active Web")
     time.sleep(0.5)
     from web_download import web_download
@@ -85,6 +93,7 @@ elif pressed.value()==1 and (pres2.value()==1 or pres2.value()==0):
     time.sleep(1)
 else:
     print("Try again")
+    menu.setValue(1)
     dvState.setText("Try Again")
     
 time.sleep(1)
